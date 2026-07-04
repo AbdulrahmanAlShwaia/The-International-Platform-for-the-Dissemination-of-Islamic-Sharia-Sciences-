@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulrahman — Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & base ────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d1117;
+    --bg2:       #161b22;
+    --bg3:       #1c2128;
+    --border:    rgba(255,255,255,0.08);
+    --border2:   rgba(255,255,255,0.14);
+    --text:      #e6edf3;
+    --muted:     #7d8590;
+    --accent:    #58a6ff;
+    --accent2:   #3fb950;
+    --accent3:   #d29922;
+    --accent4:   #bc8cff;
+    --ml:        #58a6ff;
+    --scrape:    #3fb950;
+    --analysis:  #d29922;
+    --mono:      'JetBrains Mono', monospace;
+    --sans:      'Inter', sans-serif;
+    --rad:       8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Scrollbar ───────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 13px; text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+  section { padding: 5rem 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  /* ── Hero ────────────────────────────────────────────────── */
+  #hero {
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .hero-eyebrow::before { content: '> '; color: var(--muted); }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: var(--rad);
+    font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: all .2s; cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0d1117;
+  }
+  .btn-primary:hover { background: #79c0ff; }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: var(--bg2); border-color: var(--accent); }
+
+  /* terminal blink */
+  .cursor {
+    display: inline-block; width: 2px; height: 1.1em;
+    background: var(--accent2); vertical-align: middle; margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── Stats row ───────────────────────────────────────────── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--rad);
+    overflow: hidden;
+    margin-top: 3.5rem;
+  }
+  .stat {
+    background: var(--bg2);
+    padding: 1.25rem 1.5rem;
+  }
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-val.c1 { color: var(--ml); }
+  .stat-val.c2 { color: var(--scrape); }
+  .stat-val.c3 { color: var(--analysis); }
+  .stat-val.c4 { color: var(--accent4); }
+  .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ── Section heading ─────────────────────────────────────── */
+  .sec-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Project cards ───────────────────────────────────────── */
+  .proj-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .proj-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .proj-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .proj-header {
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .proj-header-left { flex: 1; }
+  .proj-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .proj-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .proj-badge {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-ml      { background: rgba(88,166,255,.12); color: var(--ml);       border: 1px solid rgba(88,166,255,.25); }
+  .badge-scrape  { background: rgba(63,185,80,.12);  color: var(--scrape);   border: 1px solid rgba(63,185,80,.25); }
+  .badge-analysis{ background: rgba(210,153,34,.12); color: var(--analysis); border: 1px solid rgba(210,153,34,.25); }
+
+  /* metrics inside card */
+  .proj-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .metric {
+    background: var(--bg2);
+    padding: 1rem 1.25rem;
+  }
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .metric-lbl { font-size: 11px; color: var(--muted); }
+
+  /* pipeline inside card */
+  .proj-body { padding: 1.5rem 1.75rem; }
+  .subsec-title {
+    font-size: 11px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: .1em; margin-bottom: 1rem;
+  }
+
+  .pipeline {
+    display: flex; align-items: center;
+    flex-wrap: wrap; gap: 0;
+    margin-bottom: 1.5rem;
+  }
+  .pipe-step {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    padding: 5px 12px;
+    border-radius: 4px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    font-size: 10px; color: var(--muted); margin: 0 4px;
+  }
+
+  /* tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* model comparison bar */
+  .model-compare { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .model-row { display: flex; align-items: center; gap: 10px; }
+  .model-name { font-size: 12px; color: var(--muted); width: 160px; flex-shrink: 0; font-family: var(--mono); }
+  .model-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .model-fill  { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+  .model-acc   { font-family: var(--mono); font-size: 12px; color: var(--text); width: 38px; text-align: right; flex-shrink: 0; }
+  .best-row .model-name { color: var(--ml); }
+  .best-row .model-fill { background: var(--ml); }
+  .best-label { font-size: 10px; background: rgba(88,166,255,.15); color: var(--ml); padding: 1px 7px; border-radius: 10px; font-weight: 600; }
+
+  /* ── Code block ──────────────────────────────────────────── */
+  .code-wrap {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: var(--rad);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .code-lang { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .code-dots { display: flex; gap: 5px; }
+  .code-dot  { width: 10px; height: 10px; border-radius: 50%; }
+  .code-dot:nth-child(1) { background: #ff5f57; }
+  .code-dot:nth-child(2) { background: #febc2e; }
+  .code-dot:nth-child(3) { background: #28c840; }
+  pre {
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  code { font-family: var(--mono); }
+
+  /* syntax colors */
+  .kw   { color: #ff7b72; }
+  .fn   { color: #d2a8ff; }
+  .str  { color: #a5d6ff; }
+  .num  { color: #79c0ff; }
+  .cm   { color: #8b949e; font-style: italic; }
+  .cls  { color: #ffa657; }
+  .var  { color: #e6edf3; }
+  .op   { color: #ff7b72; }
+  .sql-kw  { color: #ff7b72; }
+  .sql-fn  { color: #d2a8ff; }
+  .sql-tbl { color: #ffa657; }
+  .sql-str { color: #a5d6ff; }
+  .sql-cm  { color: #8b949e; font-style: italic; }
+
+  /* ── Skills grid ──────────────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--rad);
+    padding: 1.25rem;
+    transition: border-color .2s;
+  }
+  .skill-card:hover { border-color: var(--border2); }
+  .skill-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+  .skill-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .skill-body  { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── SQL section ─────────────────────────────────────────── */
+  .sql-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  /* ── Footer ──────────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 0; }
+    h1 { font-size: 1.8rem; }
+    .proj-header { flex-direction: column; }
+    .pipeline { gap: 4px; }
+    .pipe-arrow { display: none; }
+  }
+
+  /* ── Scroll reveal ───────────────────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero"><span>~/</span>abdulrahman</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#code">Code</a></li>
+    <li><a href="#sql">SQL</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">data science portfolio</p>
+    <h1>Building intelligent<br>systems with <em>Python</em><br>&amp; Machine Learning<span class="cursor"></span></h1>
+    <p class="hero-sub">
+      Three end-to-end projects spanning classification ML, production web scraping,
+      and financial time-series analysis — written, tuned, and documented from scratch.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://github.com/YOUR_USERNAME" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub Profile
+      </a>
+      <a class="btn btn-ghost" href="#projects">View Projects ↓</a>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat"><div class="stat-val c1">85%</div><div class="stat-lbl">ML Accuracy</div></div>
+      <div class="stat"><div class="stat-val c2">100+</div><div class="stat-lbl">Records Scraped</div></div>
+      <div class="stat"><div class="stat-val c3">3</div><div class="stat-lbl">Full Projects</div></div>
+      <div class="stat"><div class="stat-val c4">15+</div><div class="stat-lbl">SQL Queries</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="sec-eyebrow">// projects</p>
+    <h2>Three end-to-end builds</h2>
+
+    <div class="proj-grid">
+
+      <!-- PROJECT 1 -->
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-header-left">
+            <p class="proj-num">project_01.py</p>
+            <p class="proj-name">Social Media Addiction Detection</p>
+            <p class="proj-desc">Multi-model classification pipeline predicting addiction level from student survey data — with GridSearchCV tuning and class-imbalance handling.</p>
+          </div>
+          <span class="proj-badge badge-ml">Machine Learning</span>
+        </div>
+
+        <div class="proj-metrics">
+          <div class="metric"><div class="metric-val" style="color:var(--ml)">~85%</div><div class="metric-lbl">Best accuracy</div></div>
+          <div class="metric"><div class="metric-val">3</div><div class="metric-lbl">Models compared</div></div>
+          <div class="metric"><div class="metric-val">3-fold</div><div class="metric-lbl">Cross-validation</div></div>
+          <div class="metric"><div class="metric-val">7</div><div class="metric-lbl">Pipeline stages</div></div>
+        </div>
+
+        <div class="proj-body">
+          <p class="subsec-title">Pipeline</p>
+          <div class="pipeline">
+            <span class="pipe-step">Load CSV</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Label Encode</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Standard Scale</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Train 3 Models</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">GridSearchCV</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Evaluate</span>
+          </div>
+
+          <p class="subsec-title">Model accuracy comparison</p>
+          <div class="model-compare">
+            <div class="model-row">
+              <span class="model-name">Logistic Regression</span>
+              <div class="model-track"><div class="model-fill" style="width:72%;background:#7d8590"></div></div>
+              <span class="model-acc">72%</span>
+            </div>
+            <div class="model-row">
+              <span class="model-name">XGBoost</span>
+              <div class="model-track"><div class="model-fill" style="width:81%;background:var(--analysis)"></div></div>
+              <span class="model-acc">81%</span>
+            </div>
+            <div class="model-row best-row">
+              <span class="model-name">Random Forest ★</span>
+              <div class="model-track"><div class="model-fill" style="width:85%"></div></div>
+              <span class="model-acc">85%</span>
+              <span class="best-label">best</span>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">scikit-learn</span><span class="tag">xgboost</span>
+            <span class="tag">pandas</span><span class="tag">seaborn</span>
+            <span class="tag">GridSearchCV</span><span class="tag">class_weight</span>
+            <span class="tag">confusion_matrix</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-header-left">
+            <p class="proj-num">project_02.py</p>
+            <p class="proj-name">Medical Data Scraper — Mayo Clinic</p>
+            <p class="proj-desc">OOP scraper that collects disease data across all A–Z pages. Extended with a parallel subclass for 70% speed improvement via ThreadPoolExecutor.</p>
+          </div>
+          <span class="proj-badge badge-scrape">Web Scraping</span>
+        </div>
+
+        <div class="proj-metrics">
+          <div class="metric"><div class="metric-val" style="color:var(--scrape)">100+</div><div class="metric-lbl">Diseases collected</div></div>
+          <div class="metric"><div class="metric-val">A–Z</div><div class="metric-lbl">Index coverage</div></div>
+          <div class="metric"><div class="metric-val">3×</div><div class="metric-lbl">Retry attempts</div></div>
+          <div class="metric"><div class="metric-val">70%</div><div class="metric-lbl">Speed gain</div></div>
+        </div>
+
+        <div class="proj-body">
+          <p class="subsec-title">Architecture</p>
+          <div class="pipeline">
+            <span class="pipe-step">Session + Retry</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Fetch A–Z Index</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Extract Links</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">ThreadPoolExecutor</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Parse HTML</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Save JSON</span>
+          </div>
+
+          <div class="tags">
+            <span class="tag">requests</span><span class="tag">BeautifulSoup4</span>
+            <span class="tag">ThreadPoolExecutor</span><span class="tag">urllib3.Retry</span>
+            <span class="tag">HTTPAdapter</span><span class="tag">OOP</span>
+            <span class="tag">User-Agent Rotation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-header-left">
+            <p class="proj-num">project_03.py</p>
+            <p class="proj-name">Cryptocurrency Daily Data Analysis</p>
+            <p class="proj-desc">Full time-series cleaning pipeline for OHLCV + Fear &amp; Greed data, with feature engineering (SMA, EMA, volatility) and a 4-panel analytics dashboard.</p>
+          </div>
+          <span class="proj-badge badge-analysis">Data Analysis</span>
+        </div>
+
+        <div class="proj-metrics">
+          <div class="metric"><div class="metric-val" style="color:var(--analysis)">ffill</div><div class="metric-lbl">Primary strategy</div></div>
+          <div class="metric"><div class="metric-val">bfill</div><div class="metric-lbl">Fallback strategy</div></div>
+          <div class="metric"><div class="metric-val">SMA/EMA</div><div class="metric-lbl">Indicators added</div></div>
+          <div class="metric"><div class="metric-val">4</div><div class="metric-lbl">Dashboard panels</div></div>
+        </div>
+
+        <div class="proj-body">
+          <p class="subsec-title">Pipeline</p>
+          <div class="pipeline">
+            <span class="pipe-step">Load CSV</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Sort by Date</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">ffill → bfill</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Feature Eng.</span><span class="pipe-arrow">→</span>
+            <span class="pipe-step">Dashboard</span>
+          </div>
+
+          <div class="tags">
+            <span class="tag">pandas</span><span class="tag">matplotlib</span>
+            <span class="tag">seaborn</span><span class="tag">SMA 7/30</span>
+            <span class="tag">EMA 14</span><span class="tag">daily_return</span>
+            <span class="tag">Fear &amp; Greed Index</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /proj-grid -->
+  </div>
+</section>
+
+<!-- CODE SHOWCASE -->
+<section id="code">
+  <div class="container">
+    <p class="sec-eyebrow">// code</p>
+    <h2>Selected code snippets</h2>
+    <div class="sql-grid">
+
+      <!-- Snippet 1 -->
+      <div class="reveal">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">
+          Random Forest with class-weight balancing and GridSearchCV
+        </p>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-lang">python</span>
+            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+          </div>
+          <pre><code><span class="cm"># ── Compute class weights ────────────────────────────</span>
+<span class="kw">from</span> sklearn.utils.class_weight <span class="kw">import</span> compute_class_weight
+
+class_weights = <span class="fn">compute_class_weight</span>(
+    class_weight=<span class="str">'balanced'</span>,
+    classes=np.<span class="fn">unique</span>(y_train),
+    y=y_train
+)
+cw_dict = <span class="fn">dict</span>(<span class="fn">zip</span>(np.<span class="fn">unique</span>(y_train), class_weights))
+
+<span class="cm"># ── Train with balanced weights ──────────────────────</span>
+rf = <span class="cls">RandomForestClassifier</span>(
+    n_estimators=<span class="num">100</span>,
+    class_weight=cw_dict,
+    random_state=<span class="num">42</span>
+)
+rf.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="cm"># ── GridSearchCV tuning ───────────────────────────────</span>
+param_grid = {
+    <span class="str">'n_estimators'</span>:      [<span class="num">50</span>, <span class="num">100</span>, <span class="num">150</span>],
+    <span class="str">'max_depth'</span>:         [<span class="kw">None</span>, <span class="num">10</span>, <span class="num">20</span>],
+    <span class="str">'min_samples_split'</span>: [<span class="num">2</span>, <span class="num">5</span>, <span class="num">10</span>]
+}
+gs = <span class="cls">GridSearchCV</span>(
+    <span class="cls">RandomForestClassifier</span>(random_state=<span class="num">42</span>),
+    param_grid, cv=<span class="num">3</span>, scoring=<span class="str">'accuracy'</span>, n_jobs=<span class="num">-1</span>
+)
+gs.<span class="fn">fit</span>(X_train, y_train)
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">"Best params : {gs.best_params_}"</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">"CV accuracy : {gs.best_score_:.4f}"</span>)</code></pre>
+        </div>
+      </div>
+
+      <!-- Snippet 2 -->
+      <div class="reveal">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">
+          Parallel scraper — ThreadPoolExecutor with as_completed
+        </p>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-lang">python</span>
+            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+          </div>
+          <pre><code><span class="kw">from</span> concurrent.futures <span class="kw">import</span> ThreadPoolExecutor, as_completed
+
+<span class="kw">def</span> <span class="fn">scrape_parallel</span>(<span class="var">self</span>, disease_names, max_workers=<span class="num">4</span>):
+    urls = [
+        <span class="fn">f</span><span class="str">"{self.BASE_URL}/{n.lower().replace(' ','-')}"</span>
+        <span class="kw">for</span> n <span class="kw">in</span> disease_names
+    ]
+    t0 = time.<span class="fn">perf_counter</span>()
+
+    <span class="kw">with</span> <span class="cls">ThreadPoolExecutor</span>(max_workers=max_workers) <span class="kw">as</span> pool:
+        future_map = {
+            pool.<span class="fn">submit</span>(<span class="var">self</span>.scrape_disease_page, u): u
+            <span class="kw">for</span> u <span class="kw">in</span> urls
+        }
+        <span class="kw">for</span> future <span class="kw">in</span> <span class="fn">as_completed</span>(future_map):
+            url  = future_map[future]
+            data = future.<span class="fn">result</span>()
+            <span class="kw">if</span> data:
+                key = url.<span class="fn">split</span>(<span class="str">"/"</span>)[<span class="num">-1</span>].<span class="fn">replace</span>(<span class="str">"-"</span>,<span class="str">" "</span>).<span class="fn">title</span>()
+                <span class="var">self</span>.all_diseases[key] = data
+
+    elapsed = time.<span class="fn">perf_counter</span>() - t0
+    <span class="fn">print</span>(<span class="fn">f</span><span class="str">"✅ Done in {elapsed:.1f}s — {len(urls)} pages"</span>)
+    <span class="var">self</span>.<span class="fn">_save</span>(<span class="str">"parallel_output.json"</span>)</code></pre>
+        </div>
+      </div>
+
+      <!-- Snippet 3 -->
+      <div class="reveal">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">
+          Time-series cleaning — why ffill must come before bfill
+        </p>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-lang">python</span>
+            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+          </div>
+          <pre><code><span class="kw">def</span> <span class="fn">clean_timeseries</span>(df):
+    <span class="cm"># Step 1 — sort chronologically (critical for ffill)</span>
+    df[<span class="str">'date'</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="str">'date'</span>])
+    df = df.<span class="fn">sort_values</span>(<span class="str">'date'</span>).<span class="fn">reset_index</span>(drop=<span class="kw">True</span>)
+
+    num_cols = df.<span class="fn">select_dtypes</span>(<span class="str">'number'</span>).columns
+
+    <span class="cm"># Step 2 — ffill: carry last known price forward</span>
+    df[num_cols] = df[num_cols].<span class="fn">ffill</span>()
+
+    <span class="cm"># Step 3 — bfill: only for leading NaNs at start of series</span>
+    df[num_cols] = df[num_cols].<span class="fn">bfill</span>()
+
+    <span class="cm"># Step 4 — categorical sentiment column</span>
+    <span class="kw">if</span> <span class="str">'feargreed_class'</span> <span class="kw">in</span> df.columns:
+        df[<span class="str">'feargreed_class'</span>] = (
+            df[<span class="str">'feargreed_class'</span>].<span class="fn">ffill</span>().<span class="fn">bfill</span>()
+        )
+
+    assert df.<span class="fn">isnull</span>().<span class="fn">sum</span>().<span class="fn">sum</span>() == <span class="num">0</span>
+    <span class="kw">return</span> df</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SQL -->
+<section id="sql">
+  <div class="container">
+    <p class="sec-eyebrow">// sql analytics</p>
+    <h2>Analytics queries</h2>
+    <div class="sql-grid">
+
+      <!-- SQL 1 -->
+      <div class="reveal">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">
+          Golden cross signal detection — SMA7 crosses above SMA30
+        </p>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-lang">sql</span>
+            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+          </div>
+          <pre><code><span class="sql-kw">SELECT</span>
+    trade_date,
+    <span class="sql-fn">ROUND</span>(sma_7::<span class="sql-kw">NUMERIC</span>,  <span class="num">2</span>) <span class="sql-kw">AS</span> sma_7,
+    <span class="sql-fn">ROUND</span>(sma_30::<span class="sql-kw">NUMERIC</span>, <span class="num">2</span>) <span class="sql-kw">AS</span> sma_30,
+    close_price,
+    <span class="sql-kw">CASE</span>
+        <span class="sql-kw">WHEN</span> sma_7 <span class="op">></span> sma_30
+          <span class="sql-kw">AND</span> <span class="sql-fn">LAG</span>(sma_7)  <span class="sql-kw">OVER</span> (<span class="sql-kw">ORDER BY</span> trade_date)
+           <span class="op">&lt;=</span> <span class="sql-fn">LAG</span>(sma_30) <span class="sql-kw">OVER</span> (<span class="sql-kw">ORDER BY</span> trade_date)
+        <span class="sql-kw">THEN</span> <span class="sql-str">'🟢 Golden Cross'</span>
+        <span class="sql-kw">WHEN</span> sma_7 <span class="op">&lt;</span> sma_30
+          <span class="sql-kw">AND</span> <span class="sql-fn">LAG</span>(sma_7)  <span class="sql-kw">OVER</span> (<span class="sql-kw">ORDER BY</span> trade_date)
+           <span class="op">>=</span> <span class="sql-fn">LAG</span>(sma_30) <span class="sql-kw">OVER</span> (<span class="sql-kw">ORDER BY</span> trade_date)
+        <span class="sql-kw">THEN</span> <span class="sql-str">'🔴 Death Cross'</span>
+        <span class="sql-kw">ELSE</span> <span class="sql-kw">NULL</span>
+    <span class="sql-kw">END</span> <span class="sql-kw">AS</span> signal
+<span class="sql-kw">FROM</span> <span class="sql-tbl">crypto_prices</span>
+<span class="sql-kw">WHERE</span> sma_7 <span class="sql-kw">IS NOT NULL</span> <span class="sql-kw">AND</span> sma_30 <span class="sql-kw">IS NOT NULL</span>
+<span class="sql-kw">ORDER BY</span> trade_date;</code></pre>
+        </div>
+      </div>
+
+      <!-- SQL 2 -->
+      <div class="reveal">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">
+          Addiction analysis — daily usage vs. sleep quality by bucket
+        </p>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-lang">sql</span>
+            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+          </div>
+          <pre><code><span class="sql-kw">SELECT</span>
+    <span class="sql-kw">CASE</span>
+        <span class="sql-kw">WHEN</span> daily_usage_hrs <span class="op">>=</span> <span class="num">6</span> <span class="sql-kw">THEN</span> <span class="sql-str">'Heavy (6h+)'</span>
+        <span class="sql-kw">WHEN</span> daily_usage_hrs <span class="op">>=</span> <span class="num">3</span> <span class="sql-kw">THEN</span> <span class="sql-str">'Moderate (3–6h)'</span>
+        <span class="sql-kw">ELSE</span>                           <span class="sql-str">'Light (&lt;3h)'</span>
+    <span class="sql-kw">END</span>                               <span class="sql-kw">AS</span> usage_bucket,
+    <span class="sql-fn">ROUND</span>(<span class="sql-fn">AVG</span>(sleep_quality), <span class="num">2</span>)    <span class="sql-kw">AS</span> avg_sleep,
+    <span class="sql-fn">ROUND</span>(<span class="sql-fn">AVG</span>(academic_impact), <span class="num">2</span>)  <span class="sql-kw">AS</span> avg_academic_impact,
+    <span class="sql-fn">COUNT</span>(*)                          <span class="sql-kw">AS</span> students
+<span class="sql-kw">FROM</span>   <span class="sql-tbl">social_media_responses</span>
+<span class="sql-kw">GROUP  BY</span> usage_bucket
+<span class="sql-kw">ORDER  BY</span> avg_sleep;</code></pre>
+        </div>
+      </div>
+
+      <!-- SQL 3 -->
+      <div class="reveal">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">
+          Scraping coverage audit — diseases collected per letter
+        </p>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-lang">sql</span>
+            <div class="code-dots"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div></div>
+          </div>
+          <pre><code><span class="sql-cm">-- CTE: expected A–Z letters</span>
+<span class="sql-kw">WITH</span> expected <span class="sql-kw">AS</span> (
+    <span class="sql-kw">SELECT</span> <span class="sql-fn">unnest</span>(<span class="sql-fn">string_to_array</span>(
+        <span class="sql-str">'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z'</span>,<span class="sql-str">','</span>
+    )) <span class="sql-kw">AS</span> letter
+),
+collected <span class="sql-kw">AS</span> (
+    <span class="sql-kw">SELECT</span> first_letter, <span class="sql-fn">COUNT</span>(*) <span class="sql-kw">AS</span> n
+    <span class="sql-kw">FROM</span>   <span class="sql-tbl">diseases</span>
+    <span class="sql-kw">GROUP  BY</span> first_letter
+)
+<span class="sql-kw">SELECT</span>
+    e.letter,
+    <span class="sql-fn">COALESCE</span>(c.n, <span class="num">0</span>) <span class="sql-kw">AS</span> diseases_found
+<span class="sql-kw">FROM</span>       expected  e
+<span class="sql-kw">LEFT JOIN</span>  collected c <span class="sql-kw">ON</span> e.letter <span class="op">=</span> c.first_letter
+<span class="sql-kw">ORDER BY</span>   e.letter;</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="sec-eyebrow">// skills</p>
+    <h2>Technical skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🤖</div>
+        <p class="skill-title">Machine Learning</p>
+        <p class="skill-body">Classification pipelines, hyperparameter tuning with GridSearchCV, handling class imbalance, model evaluation (F1, AUC, confusion matrix).</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <p class="skill-title">Web Scraping</p>
+        <p class="skill-body">OOP scraper architecture, retry logic with exponential backoff, User-Agent rotation, concurrent scraping with ThreadPoolExecutor.</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📈</div>
+        <p class="skill-title">Data Analysis</p>
+        <p class="skill-body">Time-series cleaning (ffill/bfill), feature engineering (SMA, EMA, volatility), multi-panel visualization with Matplotlib &amp; Seaborn.</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗄️</div>
+        <p class="skill-title">SQL</p>
+        <p class="skill-body">Window functions (LAG, PERCENT_RANK, NTILE), CTEs, aggregate analytics, signal detection queries on financial time-series data.</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🐍</div>
+        <p class="skill-title">Python Ecosystem</p>
+        <p class="skill-body">pandas · numpy · scikit-learn · xgboost · requests · BeautifulSoup · matplotlib · seaborn · concurrent.futures</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏗️</div>
+        <p class="skill-title">Software Design</p>
+        <p class="skill-body">OOP with inheritance, modular pipeline functions, type hints, docstrings, assert-based validation, checkpoint saving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom:.5rem">
+      Built with Python · scikit-learn · XGBoost · Pandas · BeautifulSoup · SQL
+    </p>
+    <p>
+      <a href="https://github.com/YOUR_USERNAME" target="_blank">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
